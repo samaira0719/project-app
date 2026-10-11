@@ -223,9 +223,9 @@ the probability of completing the task; a ratio above 1 saturates instead of gro
 
 ## The Eisenhower matrix
 
-The Tasks tab has a **List / Matrix** toggle. The matrix places every pending task from
-the *same* U and C factors that drive the ranking, so the grid and the list can never
-disagree:
+The Tasks tab has a **List / Matrix** toggle. The matrix uses deadline urgency and
+the user's stated importance; older tasks without an importance answer use their
+personalised category importance. The grid and list share the same task rankings:
 
 |  | Urgent | Not Urgent |
 |---|---|---|
@@ -235,9 +235,10 @@ disagree:
 ```
 urgent    means U >= 0.50  (exactly 48h to the effective deadline)
              or E >= 0.80 (the time budget is all but spent)
-important means the user said the task matters "a lot" (stated importance >= 4),
-             or, for "somewhat" / no answer, C >= 0.70 (personalised category importance).
-             A task rated "a little" (<= 2) is never important.
+important means the user said the task matters "somewhat" or "a lot"
+             (stated importance >= 3). A task rated "a little" (<= 2) is
+             not important. Older tasks without an answer use C >= 0.70
+             (personalised category importance).
 ```
 
 The importance factor itself is `C = 0.5 * stated + 0.5 * category` when the user has

@@ -2707,6 +2707,11 @@ body.eis-dragging .eis-cell:not(.drop-target) { opacity: .78; }
    ========================================================================== */
 
 .consent {
+  /* Consent sits on the dark auth shell, even when the main app theme is
+     light. Keep the descriptive copy and secondary labels bright enough
+     to read over the translucent panel. */
+  --dw-ink: #F2F2F3;
+  --dw-ink-2: #C8C9CC;
   display: flex; flex-direction: column; gap: 10px;
   /* The auth column is centre-aligned; a consent notice has to read as a
      document, so it opts back out. */
@@ -3542,10 +3547,10 @@ body.eis-dragging .eis-cell:not(.drop-target) { opacity: .78; }
 
 
 /* ---- single-tick sign-up consent ---- */
-.consent-single-details { margin: 6px 0 10px; padding-left: 4px; }
+.consent-single-details { margin: 6px 0 10px; padding-left: 4px; color: #F2F2F3; }
 .consent-scope-mini { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 0; border-top: 1px dashed var(--line); }
 .consent-scope-mini:first-child { border-top: 0; }
 .consent-mini-title { font-size: .86rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
 .consent-scope-mini .consent-more { margin: 0; }
 .consent-scope-mini .consent-detail-wrap { flex-basis: 100%; }
-.consent-age-note { display: block; margin: 8px 0 0; font-size: .8rem; color: var(--ink-2); }
+.consent-age-note { display: block; margin: 8px 0 0; font-size: .8rem; color: #C8C9CC; }

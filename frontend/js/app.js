@@ -679,9 +679,9 @@ function emptyState(title, hint, action) {
 }
 
 /* ---- Eisenhower matrix ----
-   The backend places every task from the same urgency (U) and importance (C)
-   factors that drive the ranking, so the grid and the list can never tell two
-   different stories. See scoring.classify. */
+   The backend places tasks by deadline urgency and the user's stated
+   importance. Older tasks without an importance answer use category scores.
+   See scoring.classify. */
 
 const QUADRANT_ORDER = ["do", "schedule", "delegate", "eliminate"];
 

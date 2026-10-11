@@ -93,16 +93,17 @@ mirroring the Decision Clarity Index of the original prototype.
 
 Eisenhower placement
 --------------------
-The same U and C factors also place each task in the Eisenhower matrix, so
-the grid and the ranking can never disagree - they read the same numbers.
+Urgency and importance place each task in the Eisenhower matrix. The user's
+stated importance answer drives that axis directly; older tasks without an
+answer use the personalised category-importance factor.
 
     urgent     means  U >= 0.5  (exactly 48h to the effective deadline)
                   or E >= 0.8 (the time budget is all but spent, so the
                   task is urgent even if the deadline still looks far off)
-    important  means  the user said the task matters "a lot" (stated >= 4),
-                  or, when they said "somewhat" or never answered, the
-                  personalised category importance reaches 0.70. A task the
-                  user rated "a little" (stated <= 2) is never important.
+    important  means  the user said the task matters "somewhat" or "a lot"
+                  (stated >= 3). A task rated "a little" (stated <= 2) is
+                  not important. For older tasks without an answer, use the
+                  personalised category-importance cutoff of 0.70.
 
 U = 0.5 corresponds to one deadline half-life. C = 0.70 is a prototype
 cutoff, not an established scientific boundary. The stated-importance rule
@@ -189,15 +190,15 @@ def classify(
 ) -> tuple[bool, bool, str]:
     """Place one task in the Eisenhower matrix from its own factors.
 
-    `stated_importance` is the user's own 1-5 answer. "A lot" (>= 4) makes
-    the task important outright and "a little" (<= 2) rules it out; the
-    middle answer, or no answer, defers to the category-importance cutoff.
+    `stated_importance` is the user's own 1-5 answer. "Somewhat" or "a lot"
+    (>= 3) makes the task important; "a little" (<= 2) rules it out. Older
+    tasks without an answer defer to the category-importance cutoff.
     """
     urgent = (
         factors["urgency"] >= URGENT_URGENCY_CUTOFF
         or factors.get("effort", 0.0) >= URGENT_EFFORT_CUTOFF
     )
-    if stated_importance is not None and stated_importance >= 4:
+    if stated_importance is not None and stated_importance >= 3:
         important = True
     elif stated_importance is not None and stated_importance <= 2:
         important = False

@@ -225,7 +225,7 @@ def test_classify_uses_stated_importance():
     neutral = {"urgency": 0.1, "importance": 0.5, "aging": 0.0, "effort": 0.0}
     assert scoring.classify(neutral, 5) == (False, True, "schedule")
     assert scoring.classify(neutral, 1) == (False, False, "eliminate")
-    assert scoring.classify(neutral, 3) == (False, False, "eliminate")
+    assert scoring.classify(neutral, 3) == (False, True, "schedule")
     assert scoring.classify(neutral, None) == (False, False, "eliminate")
     assert scoring.classify({**neutral, "importance": 0.75}, None) == (False, True, "schedule")
     # "A little" overrides even a boosted category.
