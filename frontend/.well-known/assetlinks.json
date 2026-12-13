@@ -1,1 +1,8 @@
-[]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.project_app_6s4x.twa",
+        "sha256_cert_fingerprints": ["28:85:B1:5C:1E:74:5D:01:4B:8E:47:43:06:72:1D:E6:0A:3F:8A:74:63:50:95:24:76:62:B8:87:2B:0F:2E:74"]
+      }
+    }]
