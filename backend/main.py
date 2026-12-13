@@ -76,6 +76,34 @@ def create_app() -> FastAPI:
             headers={"Cache-Control": "no-store, must-revalidate"},
         )
 
+    # Installable-app files. They are served from the site root, not /static,
+    # because a service worker can only control pages at or below its own
+    # path, and Android looks for assetlinks.json at this exact address.
+    @app.get("/manifest.webmanifest", include_in_schema=False)
+    def manifest() -> FileResponse:
+        return FileResponse(
+            FRONTEND_DIR / "manifest.webmanifest",
+            media_type="application/manifest+json",
+            headers={"Cache-Control": "no-cache"},
+        )
+
+    @app.get("/sw.js", include_in_schema=False)
+    def service_worker() -> FileResponse:
+        return FileResponse(
+            FRONTEND_DIR / "sw.js",
+            media_type="text/javascript",
+            headers={"Cache-Control": "no-cache"},
+        )
+
+    @app.get("/.well-known/assetlinks.json", include_in_schema=False)
+    def asset_links() -> FileResponse:
+        # Proves to Android that the APK and this site belong together, which
+        # is what lets the app open full-screen without an address bar.
+        return FileResponse(
+            FRONTEND_DIR / ".well-known" / "assetlinks.json",
+            media_type="application/json",
+        )
+
     @app.get("/health", include_in_schema=False)
     def health() -> dict:
         return {"status": "ok"}

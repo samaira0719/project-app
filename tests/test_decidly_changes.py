@@ -259,3 +259,42 @@ def test_tempo_reports_raw_seconds_and_option_covariate():
     cov = report["options_covariate"]
     assert cov["median"] == 4.0 and cov["min"] == 2 and cov["max"] == 6
     assert not hasattr(decision_tempo, "hick_normalise")
+
+
+# ------------------------------------------------------- installable app
+
+def test_manifest_is_served_with_icons(client):
+    response = client.get("/manifest.webmanifest")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("application/manifest+json")
+    manifest = response.json()
+    assert manifest["name"] == "Decidly"
+    assert manifest["display"] == "standalone"
+    assert manifest["start_url"] == "/"
+    sizes = {icon["sizes"] for icon in manifest["icons"]}
+    assert {"192x192", "512x512"} <= sizes
+    assert any(icon.get("purpose") == "maskable" for icon in manifest["icons"])
+    # Every icon the manifest names must actually be downloadable.
+    for icon in manifest["icons"]:
+        assert client.get(icon["src"]).status_code == 200, icon["src"]
+
+
+def test_service_worker_is_served_from_the_root(client):
+    response = client.get("/sw.js")
+    assert response.status_code == 200
+    assert "javascript" in response.headers["content-type"]
+    # The page it falls back to has to exist.
+    assert client.get("/static/offline.html").status_code == 200
+
+
+def test_shell_links_the_app_files(client):
+    html = client.get("/").text
+    assert 'rel="manifest"' in html
+    assert 'rel="apple-touch-icon"' in html
+    assert client.get("/static/assets/icons/apple-touch-icon.png").status_code == 200
+
+
+def test_asset_links_is_valid_json(client):
+    response = client.get("/.well-known/assetlinks.json")
+    assert response.status_code == 200
+    assert isinstance(response.json(), list)
